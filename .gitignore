@@ -135,7 +135,6 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env
 .envrc
 .venv
 env/
@@ -209,7 +208,7 @@ __marimo__/
 # Ambientes virtuais
 venv/
 pagoplus_venv/
-.env
+#.env
 
 # Arquivos Python
 __pycache__/
