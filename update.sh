@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================
-# update.sh - Auto Deploy Django + Docker
+# update.sh - Auto Deploy PAGOPLUS_DJANGO + Docker
 # ============================
 
 PROJECT_DIR="/home/medicalsan/pagoplus_django"
