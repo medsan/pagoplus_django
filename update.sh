@@ -77,8 +77,6 @@ if [ "$OLD_HASH" != "$NEW_HASH" ]; then
         exit 1
     fi
 
-    docker builder prune -af > /dev/null 2>&1
-
     if ! docker compose up --build -d >> "$LOG_FILE" 2>&1; then
         log "ERRO: docker compose up falhou."
         exit 1
