@@ -1,4 +1,4 @@
 from django.shortcuts import render
 
 def index(request):
-    return render(request, "home.html", {"mensagem": "Teste server Django. \n\t-João"})
+    return render(request, "home.html", {"mensagem": "Teste server Django. - João Paulo"})
