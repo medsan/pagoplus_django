@@ -51,10 +51,23 @@ log "Hash remoto: $NEW_HASH"
 if [ "$OLD_HASH" != "$NEW_HASH" ]; then
     log "🚀 Atualização detectada — iniciando deploy..."
 
-    if ! git pull origin "$BRANCH" >> "$LOG_FILE" 2>&1; then
-        log "ERRO: git pull falhou."
+    log "Limpando possíveis alterações locais..."
+    git reset --hard HEAD >> "$LOG_FILE" 2>&1
+    git clean -fd >> "$LOG_FILE" 2>&1
+
+    log "Baixando atualizações do repositório..."
+    if ! git fetch origin "$BRANCH" >> "$LOG_FILE" 2>&1; then
+        log "ERRO: git fetch falhou."
         exit 1
     fi
+
+    if ! git reset --hard "origin/$BRANCH" >> "$LOG_FILE" 2>&1; then
+        log "ERRO: git reset para origem falhou."
+        exit 1
+    fi
+
+# Reaplica permissão de execução (caso o reset a tenha removido)
+    chmod +x "$PROJECT_DIR/update.sh"
 
     log "✅ Código atualizado. Iniciando rebuild do container..."
 
