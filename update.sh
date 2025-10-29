@@ -2,7 +2,7 @@
 # ============================
 #  update.sh - Auto Deploy Django + Docker
 # ============================
-# teste de script de atualização automática para um projeto Django rodando em Docker.
+# Script de atualização automática para um projeto Django rodando em Docker.
 # O script verifica atualizações no repositório Git e, se houver mudanças,
 # puxa as atualizações, reconstrói o container Docker e reinicia o servidor.
 # ============================
