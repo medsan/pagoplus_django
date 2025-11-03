@@ -22,6 +22,8 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
 
 INSTALLED_APPS = [
+    'rest_framework',
+    'rest_framework_simplejwt',
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -30,6 +32,15 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "home",
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
+    'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',  # para web
+        'rest_framework_simplejwt.authentication.JWTAuthentication',  # para app
+    ],
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -69,3 +80,6 @@ DATABASES = {
 }
 
 STATIC_URL = "static/"
+
+# URL para redirecionamento quando login é necessário
+LOGIN_URL = '/login/'
