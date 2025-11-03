@@ -91,6 +91,8 @@ if DEBUG:
 
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = ["*"]
+CORS_ALLOW_METHODS = ["*"]
 
 # Configurações adicionais de CORS para resolver problemas de preflight
 CORS_ALLOW_HEADERS = [
