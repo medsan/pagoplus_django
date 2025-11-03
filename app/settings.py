@@ -86,8 +86,37 @@ STATIC_URL = "static/"
 # URL para redirecionamento quando login é necessário
 LOGIN_URL = '/login/'
 
+if DEBUG:
+    SECURE_CROSS_ORIGIN_OPENER_POLICY = None
+
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 
-if DEBUG:
-    SECURE_CROSS_ORIGIN_OPENER_POLICY = None
+# Configurações adicionais de CORS para resolver problemas de preflight
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
+
+CORS_ALLOW_METHODS = [
+    'DELETE',
+    'GET',
+    'OPTIONS',
+    'PATCH',
+    'POST',
+    'PUT',
+]
+
+# Permitir origens específicas em desenvolvimento
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://100.68.165.52:8000",
+]
