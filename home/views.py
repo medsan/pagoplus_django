@@ -13,7 +13,7 @@ def login_page(request):
         username = request.POST.get("username")
         password = request.POST.get("password")
 
-        api_url = "http://localhost:8000/api/v0/web/login/"
+        api_url = "/api/v0/web/login/"
         response = requests.post(api_url, json={
             "username": username,
             "password": password
@@ -35,7 +35,7 @@ def register_page(request):
         email = request.POST.get("email")
         password = request.POST.get("password")
 
-        api_url = "http://localhost:8000/api/v0/web/register/"
+        api_url = "/api/v0/web/register/"
         try:
             response = requests.post(api_url, json={
                 "username": username,
