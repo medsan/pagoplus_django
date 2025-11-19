@@ -4,7 +4,7 @@ backend pagoplus django version
 Virtual env
 source pagoplus_venv/bin/activate
 
-Subir container:
+Build do container:
 docker compose up --build -d
 
 Se precisar apenas atualizar o container com mudanças em views ou templates (sem migrations, mudanças em requiriments.txt, docker-compose...)
