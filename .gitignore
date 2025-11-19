@@ -207,7 +207,7 @@ __marimo__/
 
 # Ambientes virtuais
 venv/
-pagoplus_venv/
+loggin_venv/
 #.env
 
 # Arquivos Python

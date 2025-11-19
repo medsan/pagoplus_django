@@ -3,20 +3,20 @@ version: "3.9"
 services:
   db:
     image: postgres:15
-    container_name: pagoplus_postgres
+    container_name: loggin_postgres
     restart: always
     environment:
       POSTGRES_USER: django
       POSTGRES_PASSWORD: django
-      POSTGRES_DB: pagoplus_db
+      POSTGRES_DB: loggin_db
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - loggindata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
 
   django:
     build: .
-    container_name: pagoplus_django
+    container_name: loggin_django
     command: python manage.py runserver 0.0.0.0:8000
     ports:
       - "8000:8000"
@@ -27,4 +27,4 @@ services:
     restart: "no"
 
 volumes:
-  pgdata:
+  loggindata:

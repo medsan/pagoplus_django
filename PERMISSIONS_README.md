@@ -32,7 +32,7 @@ Este documento descreve como funciona o sistema de permissões implementado, com
 
 ### 1. Configurar o Sistema (Uma vez)
 ```bash
-cd "c:\Medical San\pagoplus_django"
+cd "c:\Medical San\loggin_django"
 python manage.py setup_user_groups
 ```
 

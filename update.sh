@@ -3,7 +3,7 @@
 # update.sh - Auto Deploy Django + Docker (branch local-server)
 # ============================
 
-PROJECT_DIR="/home/medicalsan/pagoplus_django"
+PROJECT_DIR="/home/medicalsan/loggin_django"
 LOG_FILE="$PROJECT_DIR/update.log"
 BRANCH="local-server"
 
@@ -56,7 +56,7 @@ if [ "$OLD_HASH" != "$NEW_HASH" ]; then
 
     # Executa migrações automáticas do banco de dados
     log "🔄 Aplicando migrações do banco..."
-    docker exec -i pagoplus_django bash -c "python manage.py migrate --noinput" >> "$LOG_FILE" 2>&1
+    docker exec -i loggin_django bash -c "python manage.py migrate --noinput" >> "$LOG_FILE" 2>&1
 
     log "✅ Migrações aplicadas com sucesso."
     log "✅ Build concluído e servidor reiniciado com sucesso."
